@@ -246,8 +246,7 @@ export function Portfolio() {
   if (!s.p)
     return (
       <div className="gate card">
-        <img src="/cloak-mark-light.svg" className="only-dark" alt="" width={44} height={44} />
-        <img src="/cloak-mark.svg" className="only-light" alt="" width={44} height={44} />
+        <img src="/cloak-mark-light.svg" alt="" width={44} height={44} />
         <h1>Your private portfolio</h1>
         <p className="muted">One signature opens your Cloak private account: no transaction, no gas. Balances, trading accounts and launches are found again from your keys on any device.</p>
         <button className="btn primary big" onClick={s.connect} disabled={s.busy}>
@@ -287,7 +286,7 @@ export function Portfolio() {
         <section className="card block">
           <div className="block-head">
             <h3>
-              Trading account <span className="pill">{s.active + 1}</span>
+              Trading account <span className="muted">#{s.active + 1}</span>
             </h3>
             <div className="row-btns">
               <button className="btn small primary" onClick={() => setSheet("fund")} disabled={s.busy || !s.setup}>

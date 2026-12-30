@@ -12,9 +12,9 @@ import { KEEPER_URL, publicClient } from "../wallet";
 import { useSession } from "../lib/session";
 import { amt, lc, num } from "../lib/fmt";
 import { go } from "../lib/route";
-import { ImagePicker, TokenLogo, uploadImage, uploadMetadata, useHypeUsd, type PickedImage } from "../lib/tokenui";
+import { ImagePicker, uploadImage, uploadMetadata, useHypeUsd, type PickedImage } from "../lib/tokenui";
 import { Icon } from "../components/icons";
-import { PadBadge } from "./Explore";
+import { PadLogo, PadTag, TokenMark } from "../components/Pad";
 
 type PadId = "montra" | "ascend";
 const PADS: { id: PadId | "kalos"; name: string; line: string; soon?: boolean }[] = [
@@ -177,10 +177,12 @@ export function LaunchPage() {
           <div className="pad-grid">
             {PADS.map((p) => (
               <button key={p.id} className={`pad-card${pad === p.id ? " on" : ""}`} disabled={p.soon} onClick={() => !p.soon && setPad(p.id as PadId)}>
-                <span className={`padmark big ${p.id}`}>{p.name[0]}</span>
-                <b>{p.name}</b>
+                <PadLogo pad={p.id} size={36} />
+                <b>
+                  {p.name}
+                  {p.soon && <span className="muted small"> · coming</span>}
+                </b>
                 <span className="muted small">{p.line}</span>
-                {p.soon && <span className="pill">Soon</span>}
                 {pad === p.id && (
                   <span className="tick">
                     <Icon.check size={14} />
@@ -327,11 +329,12 @@ export function LaunchPage() {
       <aside className="launch-side">
         <div className="card summary">
           <div className="sum-tok">
-            <TokenLogo symbol={symbol || "?"} src={image.kind === "file" || image.kind === "link" ? image.preview : ""} size={52} />
+            <TokenMark pad={pad} symbol={symbol || "?"} src={image.kind === "file" || image.kind === "link" ? image.preview : ""} size={52} />
             <div>
               <b>{name.trim() || "Your token"}</b>
-              <div className="muted small">
-                ${symbol || "TICKER"} · <PadBadge pad={pad} />
+              <div className="tags small">
+                <span className="muted">${symbol || "TICKER"}</span>
+                <PadTag pad={pad} />
               </div>
             </div>
           </div>
@@ -389,7 +392,7 @@ export function LaunchPage() {
           )}
           <ul className="ticks small">
             <li>One private note pays it all, straight from Cloak's vault. Your wallet never shows.</li>
-            <li>{pad === "montra" ? "Montra lists it with its builder tag, like any launch." : "It appears on Ascend like any launch."}</li>
+            <li>{pad === "montra" ? "Montra lists it like any launch, carrying Cloak's builder tag." : "Ascend lists it like any launch."}</li>
             <li>If it doesn't go through, your HYPE comes back to your private balance.</li>
           </ul>
         </div>

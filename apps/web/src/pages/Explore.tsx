@@ -7,8 +7,8 @@ import type { Address } from "viem";
 import { publicClient } from "../wallet";
 import { ago, num, pct, short, usd } from "../lib/fmt";
 import { nav } from "../lib/route";
-import { PAD_NAME, ascendList, candles, latestTrades, montraList, montraToken, type Pad, type Sort, type TokenRow, type Trade } from "../lib/tokens";
-import { TokenLogo } from "../lib/tokenui";
+import { ascendList, candles, latestTrades, montraList, montraToken, type Pad, type Sort, type TokenRow, type Trade } from "../lib/tokens";
+import { PadTag, PairTag, TokenMark } from "../components/Pad";
 import { Icon } from "../components/icons";
 
 const SORTS: { id: Sort; label: string }[] = [
@@ -17,16 +17,6 @@ const SORTS: { id: Sort; label: string }[] = [
   { id: "mcap", label: "Market cap" },
   { id: "new", label: "New" },
 ];
-
-export function PadBadge({ pad, quote }: { pad: Pad; quote?: string }) {
-  return (
-    <span className={`padbadge ${pad}`}>
-      <span className={`padmark ${pad}`}>{PAD_NAME[pad][0]}</span>
-      {PAD_NAME[pad]}
-      {quote && <span className="q">/ {quote}</span>}
-    </span>
-  );
-}
 
 /** The last day's price, hour by hour, as a line. */
 function Spark({ token }: { token: Address }) {
@@ -74,11 +64,13 @@ function Hero({ t }: { t: TokenRow | undefined }) {
         {t ? (
           <>
             <div className="hero-tok">
-              <TokenLogo uri={t.image} symbol={t.symbol} size={64} />
+              <TokenMark pad={t.pad} uri={t.image} symbol={t.symbol} size={64} />
               <div>
                 <div className="hero-name">{t.name}</div>
-                <div className="muted">
-                  ${t.symbol} · <PadBadge pad={t.pad} quote={t.quoteSymbol} />
+                <div className="tags">
+                  <span className="muted">${t.symbol}</span>
+                  <PadTag pad={t.pad} />
+                  <PairTag symbol={t.quoteSymbol} />
                 </div>
               </div>
             </div>
@@ -106,35 +98,22 @@ function Hero({ t }: { t: TokenRow | undefined }) {
           <div className="skeleton tall" />
         )}
       </a>
-      <div className="hero-side">
-        <a className="cta card" href="/launch" onClick={nav}>
-          <Icon.rocket size={22} />
-          <div>
-            <b>Launch a token, privately</b>
-            <span>Montra or Ascend, paid from your private balance in one transaction. No wallet trail.</span>
-          </div>
-        </a>
-        <div className="how card">
-          <div className="how-row">
-            <span className="n">1</span>
-            <span>
-              <b>Go private.</b> One signature opens your Cloak private account.
-            </span>
-          </div>
-          <div className="how-row">
-            <span className="n">2</span>
-            <span>
-              <b>Add funds</b> to your trading account in standard pieces.
-            </span>
-          </div>
-          <div className="how-row">
-            <span className="n">3</span>
-            <span>
-              <b>Trade in one click.</b> Cash out back to private whenever you like.
-            </span>
-          </div>
+      <a className="cloak-card card" href="/launch" onClick={nav}>
+        <img src="/cloak-mark-light.svg" className="cloak-watermark" alt="" />
+        <div className="cloak-card-top">
+          <img src="/cloak-mark-light.svg" alt="" width={26} height={26} />
+          <span>Cloak Launchpad</span>
         </div>
-      </div>
+        <div className="cloak-card-title">Launch where no one sees you.</div>
+        <p>One private note pays the whole launch, straight from Cloak's vault. Creator fees come back to your private balance.</p>
+        <div className="cloak-card-pads">
+          <PadTag pad="montra" big />
+          <PadTag pad="ascend" big />
+        </div>
+        <span className="btn primary">
+          <Icon.rocket size={16} /> Launch a token
+        </span>
+      </a>
     </div>
   );
 }
@@ -166,8 +145,8 @@ function LiveTrades({ tokens }: { tokens: Map<string, TokenRow> }) {
     <aside className="side card">
       <div className="side-head">
         <h3>Live trades</h3>
-        <span className="pill live">
-          <span className="blip" /> Montra
+        <span className="live-on">
+          <span className="blip" /> on <PadTag pad="montra" />
         </span>
       </div>
       <p className="muted small side-note">Everyone's public trades. Trades made here come from a trading account, never your wallet.</p>
@@ -178,7 +157,7 @@ function LiveTrades({ tokens }: { tokens: Map<string, TokenRow> }) {
           const t = tokens.get(x.token.toLowerCase()) ?? extra[x.token.toLowerCase()];
           return (
             <a key={x.tx + x.t} href={`/token/${x.token}`} onClick={nav} className="trade">
-              <TokenLogo uri={t?.image} symbol={t?.symbol ?? "?"} size={26} />
+              <TokenMark pad="montra" uri={t?.image} symbol={t?.symbol ?? "?"} size={28} />
               <span className="sym">{t?.symbol ?? short(x.token)}</span>
               <span className={x.isBuy ? "up" : "down"}>
                 {x.isBuy ? "Buy" : "Sell"} {num(x.amount)}
@@ -252,7 +231,7 @@ export function Explore() {
         <div className="chips">
           {(["all", "montra", "ascend"] as const).map((p) => (
             <button key={p} className={`chip${pad === p ? " on" : ""}`} onClick={() => setPad(p)}>
-              {p === "all" ? "All launchpads" : <PadBadge pad={p} />}
+              {p === "all" ? "All launchpads" : <PadTag pad={p} big />}
             </button>
           ))}
           <span className="grow" />
@@ -280,11 +259,12 @@ export function Explore() {
             <a key={t.address} href={`/token/${t.address}`} onClick={nav} className="tr">
               <span className="muted">{i + 1}</span>
               <span className="tok">
-                <TokenLogo uri={t.image} symbol={t.symbol} size={36} />
+                <TokenMark pad={t.pad} uri={t.image} symbol={t.symbol} size={38} />
                 <span className="tok-txt">
                   <b>{t.name}</b>
-                  <span className="muted small">
-                    ${t.symbol} <PadBadge pad={t.pad} quote={t.quoteSymbol} />
+                  <span className="tags small">
+                    <span className="muted">${t.symbol}</span>
+                    <PadTag pad={t.pad} />
                   </span>
                 </span>
               </span>

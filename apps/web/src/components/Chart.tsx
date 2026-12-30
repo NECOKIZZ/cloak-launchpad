@@ -29,13 +29,6 @@ export function Chart({ token, usdPerQuote }: { token: Address; usdPerQuote?: nu
   const [iv, setIv] = useState<(typeof INTERVALS)[number]>("15m");
   const [kind, setKind] = useState<"line" | "candles">("line");
   const [state, setState] = useState<"loading" | "empty" | "ok" | "error">("loading");
-  const [theme, setTheme] = useState(document.documentElement.dataset.theme);
-
-  useEffect(() => {
-    const o = new MutationObserver(() => setTheme(document.documentElement.dataset.theme));
-    o.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    return () => o.disconnect();
-  }, []);
 
   useEffect(() => {
     if (!box.current) return;
@@ -73,7 +66,7 @@ export function Chart({ token, usdPerQuote }: { token: Address; usdPerQuote?: nu
       c.remove();
       chart.current = null;
     };
-  }, [token, iv, kind, theme, usdPerQuote]);
+  }, [token, iv, kind, usdPerQuote]);
 
   return (
     <div className="chart card">

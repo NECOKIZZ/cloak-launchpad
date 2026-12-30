@@ -11,6 +11,7 @@ import { amt, num, short, usd } from "../lib/fmt";
 import { montraStats } from "../lib/tokens";
 import { useHypeUsd } from "../lib/tokenui";
 import { Icon } from "./icons";
+import { PadLogo } from "./Pad";
 
 const REPO = "https://github.com/NECOKIZZ/cloak-launchpad";
 const NAV = [
@@ -19,22 +20,10 @@ const NAV = [
   { href: "/portfolio", label: "Portfolio", icon: Icon.wallet },
 ];
 
-function useTheme(): [string, () => void] {
-  const [t, setT] = useState(() => document.documentElement.dataset.theme ?? "dark");
-  useEffect(() => {
-    document.documentElement.dataset.theme = t;
-    try {
-      localStorage.setItem("clp.theme", t);
-    } catch {}
-  }, [t]);
-  return [t, () => setT((x) => (x === "dark" ? "light" : "dark"))];
-}
-
 export function Logo() {
   return (
     <a href="/" onClick={nav} className="logo" aria-label="Cloak Launchpad, home">
-      <img src="/cloak-mark-light.svg" className="mark only-dark" alt="" width={28} height={28} />
-      <img src="/cloak-mark.svg" className="mark only-light" alt="" width={28} height={28} />
+      <img src="/cloak-mark-light.svg" className="mark" alt="" width={28} height={28} />
       <span className="word">
         Cloak<span className="sub">Launchpad</span>
       </span>
@@ -129,7 +118,7 @@ function FirstVisit() {
   return (
     <div className="modal-back">
       <div className="modal card" role="dialog" aria-modal aria-labelledby="fv-h">
-        <div className="pill seal">Before your first trade</div>
+        <div className="eyebrow">Before your first trade</div>
         <h3 id="fv-h">Your trading account is private from your wallet, not from itself.</h3>
         <ul className="ticks">
           <li>Funds come from your private balance in standard pieces, so no one can tie them to your wallet.</li>
@@ -165,8 +154,8 @@ function StatusBar() {
         Live
       </span>
       <span className="pads">
-        <span className="padmark montra">M</span>
-        <span className="padmark ascend">A</span>
+        <PadLogo pad="montra" size={14} />
+        <PadLogo pad="ascend" size={14} />
         2 launchpads
       </span>
       {stats && (
@@ -188,7 +177,6 @@ function StatusBar() {
 }
 
 export function Shell({ path, children }: { path: string; children: ReactNode }) {
-  const [theme, flip] = useTheme();
   const [slim, setSlim] = useState(false);
   const active = (h: string) => (h === "/" ? path === "/" || path.startsWith("/token") : path.startsWith(h));
   return (
@@ -198,12 +186,9 @@ export function Shell({ path, children }: { path: string; children: ReactNode })
         <Search />
         <div className="grow" />
         <span className="chain hide-sm">
-          <span className="chain-dot" />
+          <img src="/assets/elysium.svg" alt="" width={18} height={18} />
           Elysium
         </span>
-        <button className="icon-btn" onClick={flip} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>
-          {theme === "dark" ? <Icon.sun size={16} /> : <Icon.moon size={16} />}
-        </button>
         <WalletButton />
       </header>
       <aside className="rail">

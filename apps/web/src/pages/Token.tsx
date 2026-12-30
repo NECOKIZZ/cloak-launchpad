@@ -9,10 +9,10 @@ import { publicClient } from "../wallet";
 import { useSession, ROUTER, assetOf } from "../lib/session";
 import { EXPLORER, ago, amt, lc, num, pct, short, usd } from "../lib/fmt";
 import { PAD_NAME, PAD_SITE, tokenDetail, type TokenDetail } from "../lib/tokens";
-import { TokenLogo, useHypeUsd } from "../lib/tokenui";
+import { useHypeUsd } from "../lib/tokenui";
 import { Chart } from "../components/Chart";
 import { Icon } from "../components/icons";
-import { PadBadge } from "./Explore";
+import { PadLogo, PadTag, PairTag, TokenMark } from "../components/Pad";
 import { FundSheet } from "./Portfolio";
 
 function Copy({ text }: { text: string }) {
@@ -216,25 +216,24 @@ export function TokenPage({ address }: { address: Address }) {
     <div className="token-page">
       <div className="token-main">
         <div className="token-head">
-          <TokenLogo uri={t.image} symbol={t.symbol} size={60} />
+          <TokenMark pad={t.pad} uri={t.image} symbol={t.symbol} size={60} />
           <div className="grow">
             <div className="token-title">
               <h1>{t.name || short(address)}</h1>
               <span className="muted">${t.symbol}</span>
+              {d.market && (
+                <span className="private-mark" title="Can be bought and sold from your private balance">
+                  <Icon.shield size={15} />
+                </span>
+              )}
             </div>
             <div className="token-meta">
-              <PadBadge pad={t.pad} quote={d.market?.paySymbol ?? t.quoteSymbol} />
-              {d.market ? (
-                <span className="pill live">
-                  <Icon.shield size={12} /> Private-ready
-                </span>
-              ) : (
-                <span className="pill">Public only</span>
-              )}
+              <PadTag pad={t.pad} big />
+              <PairTag symbol={d.market?.paySymbol ?? t.quoteSymbol} />
               <Copy text={address} />
               {t.launchedAt && <span className="muted small">launched {ago(t.launchedAt)} ago</span>}
               <a className="small" href={`${PAD_SITE[t.pad]}`} target="_blank" rel="noreferrer">
-                {PAD_NAME[t.pad]} <Icon.external size={12} />
+                <PadLogo pad={t.pad} size={13} /> Open on {PAD_NAME[t.pad]} <Icon.external size={12} />
               </a>
               <a className="small" href={`${EXPLORER}/address/${address}`} target="_blank" rel="noreferrer">
                 Explorer <Icon.external size={12} />

@@ -37,7 +37,7 @@ export function TokenLogo({ uri, symbol, size = 44, src, square }: { uri?: strin
   const [broken, setBroken] = useState(false);
   useEffect(() => setBroken(false), [url]);
   return (
-    <span className={`tok-logo${square ? " sq" : ""}${url && !broken ? "" : " empty"}`} style={{ width: size, height: size, fontSize: size * 0.4 }} aria-hidden>
+    <span className={`tok-logo${square ? " sq" : ""}${url && !broken ? "" : " blank"}`} style={{ width: size, height: size, fontSize: size * 0.4 }} aria-hidden>
       {url && !broken ? <img src={url} alt="" referrerPolicy="no-referrer" loading="lazy" onError={() => setBroken(true)} /> : (symbol || "?").slice(0, 1).toUpperCase()}
     </span>
   );
