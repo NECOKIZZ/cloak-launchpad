@@ -17,8 +17,9 @@ import { Explore } from "./pages/Explore";
 import { TokenPage } from "./pages/Token";
 import { LaunchPage } from "./pages/Launch";
 import { Portfolio } from "./pages/Portfolio";
+import { Integrate } from "./pages/Integrate";
 
-/** Screens: / (explore), /token/0x… (chart and private trading), /launch, /portfolio. Launching and trading stay
+/** Screens: / (explore), /token/0x… (chart and private trading), /launch, /portfolio, /integrate. Launching and trading stay
  * separate packages (@cloak-launchpad/launch, /trade); this site only puts them side by side. */
 function App() {
   const full = usePath();
@@ -31,6 +32,7 @@ function App() {
   else if (path === "/" && legacy && isAddress(legacy)) page = <TokenPage key={legacy} address={legacy as Address} />;
   else if (path.startsWith("/launch")) page = <LaunchPage />;
   else if (path.startsWith("/portfolio")) page = <Portfolio />;
+  else if (path.startsWith("/integrate")) page = <Integrate />;
   else page = <Explore key={location.search} />;
   return <Shell path={path}>{page}</Shell>;
 }

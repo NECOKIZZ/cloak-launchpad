@@ -17,6 +17,7 @@ const NAV = [
   { href: "/", label: "Explore", icon: Icon.explore },
   { href: "/launch", label: "Launch", icon: Icon.rocket },
   { href: "/portfolio", label: "Portfolio", icon: Icon.wallet },
+  { href: "/integrate", label: "Integrate", icon: Icon.plus },
 ];
 
 export function Logo() {
@@ -184,10 +185,6 @@ export function Shell({ path, children }: { path: string; children: ReactNode })
           <span>{slim ? "Expand" : "Collapse"}</span>
         </button>
       </aside>
-      <div className="notice-line">
-        <Icon.eyeOff size={14} />
-        No fee from us on launches or trades. Montra and Ascend charge their own, as on their sites.
-      </div>
       <main className="main">{children}</main>
       <nav className="tabbar">
         {NAV.map((n) => (

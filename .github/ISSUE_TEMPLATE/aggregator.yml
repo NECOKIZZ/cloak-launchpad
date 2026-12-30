@@ -1,0 +1,31 @@
+name: Add private trading to your aggregator
+description: Tell us you're integrating the Cloakpad SDK, or ask for help with it.
+title: "Aggregator: "
+labels: ["aggregator"]
+body:
+  - type: markdown
+    attributes:
+      value: Everything here is public. The SDK guide is docs/SDK.md.
+  - type: input
+    id: name
+    attributes: { label: Aggregator name }
+    validations: { required: true }
+  - type: input
+    id: website
+    attributes: { label: Website }
+    validations: { required: true }
+  - type: dropdown
+    id: level
+    attributes:
+      label: How you'd like to integrate
+      options:
+        - Link to Cloakpad's token pages
+        - Mark private-ready tokens in our lists
+        - Private trading inside our app
+    validations: { required: true }
+  - type: input
+    id: contact
+    attributes: { label: Public contact, description: "An X or Telegram handle, or a public email. Visible to everyone." }
+  - type: textarea
+    id: notes
+    attributes: { label: Questions or notes }

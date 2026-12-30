@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "npm run dev -w apps/web",
     "build": "npm run build -w apps/web",
-    "typecheck": "tsc -p packages/base --noEmit && tsc -p packages/montra --noEmit && tsc -p packages/launch --noEmit && tsc -p packages/trade --noEmit && tsc -p services/keeper --noEmit",
+    "typecheck": "tsc -p packages/base --noEmit && tsc -p packages/montra --noEmit && tsc -p packages/launch --noEmit && tsc -p packages/trade --noEmit && tsc -p services/keeper --noEmit && tsc -p packages/sdk --noEmit",
     "build:launch": "node scripts/build-launch.mjs",
     "build:trade": "node scripts/build-trade.mjs",
     "test:launch": "NODE_USE_ENV_PROXY=1 tsx test/launcher-v2.fork.ts",
@@ -19,6 +19,7 @@
     "test:trade": "NODE_USE_ENV_PROXY=1 tsx test/trade.fork.ts",
     "test:trade:account": "tsx test/trade-account.check.ts",
     "test:launch:keys": "tsx test/launch-keys.check.ts",
+    "test:sdk": "NODE_USE_ENV_PROXY=1 tsx test/sdk.check.ts",
     "test:lost-device": "NODE_USE_ENV_PROXY=1 tsx test/lost-device.fork.ts",
     "test:keeper-http": "tsx test/keeper-http.check.ts",
     "keeper": "npm start -w services/keeper"
