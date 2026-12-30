@@ -15,7 +15,7 @@ import {
   planFunding, quote, quoteHops, recoverTradingAll, sellPrivately, suggestNewAccount, tradingAccount, worthOf,
   type AccountView, type Balances, type FundingPlan, type Holding, type Market, type TradeAccount, type TradeSetup, type Waiting,
 } from "@cloak-launchpad/trade";
-import { Footer, REPO, TopBar, go } from "../../pages/chrome";
+import { Footer, REPO, TopBar } from "../../pages/chrome";
 import { KEEPER_URL, RELAY_URL, connectWallet, publicClient, visible } from "../../wallet";
 import { unlockPrivate, type Private } from "../../privacy";
 
@@ -322,9 +322,6 @@ export function TradePage() {
           )
         }
       />
-      <a className="back" href="/" onClick={(e) => go(e, "/")}>
-        ← All projects
-      </a>
       <section className="hero" style={{ paddingTop: 22 }}>
         <div className="eyebrow">Montra · Ascend · private mode</div>
         <h1 style={{ fontSize: "clamp(30px, 5vw, 46px)" }}>Trade tokens, privately.</h1>
@@ -614,7 +611,7 @@ export function TradePage() {
           <li><b>New device?</b> Connect with the same wallet. Your trading accounts and holdings are found again from the chain.</li>
         </ol>
         <p className="muted small">
-          Launching is separate. <a href="/montra" onClick={(e) => go(e, "/montra")}>Launch on Montra privately</a>.
+          Launching is separate: it has its own screen, coming next.
         </p>
       </div>
       <Footer />

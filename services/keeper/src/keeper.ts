@@ -1,5 +1,5 @@
 /**
- * Privacy on Elysium's own keeper: it sends every private transaction of our apps, so the player's wallet never
+ * The launchpad's own keeper: it sends the private transactions of launching and trading, so the user's wallet never
  * appears, and asks Cloak for nothing.
  *
  * It speaks the same protocol as Cloak's keeper (POST /gloam/relay with {to, data}, answering {txHash}), so an app
@@ -7,8 +7,8 @@
  *  - Cloak's relay code (cloak/gloam.mjs, MIT, byte for byte) for everything that isn't a seat: the vault's cash outs
  *    and private transfers, memos, receive-address shields. Set up with Cloak's mainnet contract list, so it serves
  *    exactly what Cloak's keeper serves, on our own gas.
- *  - Our seat rules (seats.ts) for calls on the escrow's seats (CloakGloamBids): Eloscape, Pantheon and trading seats,
- *    which Cloak's relay serves only for Cloak's own sales.
+ *  - Our own rules (seats.ts) for our launchers' one-transaction launches (launchFromNote), each tipping the keeper its
+ *    cost. The same rules can serve seats on the escrow (CloakGloamBids) for an app listed in apps.ts; none is today.
  */
 import type { Address, Hex, PublicClient, WalletClient } from "viem";
 import { deployments } from "@cloakely/sdk";

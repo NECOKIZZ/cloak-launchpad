@@ -261,6 +261,16 @@ try {
   const a1 = await creator();
   const al = await launch(a1, 1, ascendParams(ASCEND.whype, parseEther("1")), parseEther("1.3"));
   check(al.padId === 1n && (await bal(al.token, a1.dev.account.address)) > 0n, "Ascend: launched, and the first buy's tokens went to the sender");
+  // what Ascend's own launch event (factory, topic 0x9f8b158a) names as the launch's creator: on chain, a token launched
+  // through us shows our pad there, never the creator's wallet or launch address
+  {
+    const rc = await pub.getTransactionReceipt({ hash: al.tx });
+    const ev = rc.logs.find((l) => l.address.toLowerCase() === ASCEND.factory.toLowerCase() && l.topics[0]?.startsWith("0x9f8b158a"));
+    const named = ev ? (`0x${ev.topics[3]!.slice(26)}` as Address).toLowerCase() : "none";
+    const who = named === ascendPad.toLowerCase() ? "our Ascend pad" : named === al.box.toLowerCase() ? "the launch's fee box" : named === a1.dev.account.address.toLowerCase() ? "the launch address" : named;
+    note(`Ascend's launch event names ${who} as the creator`);
+    check(named === ascendPad.toLowerCase() || named === al.box.toLowerCase(), "Ascend's launch event names our pad or the fee box, not the creator's own addresses");
+  }
   await padsKeepNothing(al.token, "Ascend WHYPE");
   await trade(await ascendMarket(pub, al.token), parseEther("20"));
   await claimBy(al.box, zeroAddress, a1.destination, "Ascend WHYPE (unwrapped to HYPE)");

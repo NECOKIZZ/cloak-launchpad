@@ -1,7 +1,7 @@
 /**
  * Our own rules for seat calls: the calls a seat (a one-time account in Cloak's escrow, CloakGloamBids) makes for one
  * of our apps, sent and paid for by our keeper. Cloak's relay serves bid accounts on Cloak's own sales only; seats
- * opened by an unshield for Eloscape, Pantheon or trading are ours to send, so this is where they're checked.
+ * opened by an unshield for one of our apps (apps.ts; none today) are ours to send, so this is where they're checked.
  *
  * A call is sent only when all of these hold:
  *  - it's one of the escrow's owner-signed or timeout calls: ownerCall, finish, exit, exitAfterTimeout;
