@@ -18,6 +18,8 @@
     "viem": "2.21.54",
     "lightweight-charts": "4.2.3",
     "@cloak-launchpad/base": "0.1.0",
+    "@cloak-launchpad/launch": "0.1.0",
+    "@cloak-launchpad/montra": "0.1.0",
     "@cloak-launchpad/trade": "0.1.0"
   },
   "devDependencies": {

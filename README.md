@@ -21,7 +21,7 @@ packages/montra/   Montra's ABIs, launch terms and launch encoding (read by the 
 packages/launch/   CloakLauncher, CloakLaunchBox, CloakNoteEscrow, the pads, and the launch client
 packages/trade/    CloakTradeRouter and the trading account client
 services/keeper/   our keeper: sends one-transaction launches (launchFromNote) when they tip their cost
-apps/web/          the trade screen (temporary UI); the launch screen comes next
+apps/web/          the site: explore, token pages with private trading, private launch, portfolio
 scripts/           contract builds (solc 0.8.28, optimizer 200, via IR, cancun)
 test/              fork tests on Elysium mainnet, and offline checks
 docs/              specs
