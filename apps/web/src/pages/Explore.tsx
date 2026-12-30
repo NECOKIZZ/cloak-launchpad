@@ -57,7 +57,7 @@ function Hero({ t }: { t: TokenRow | undefined }) {
   return (
     <div className="hero-grid">
       <a className="hero-card card fluted" href={t ? `/token/${t.address}` : "/"} onClick={nav} aria-label={t ? `Open ${t.name}` : undefined}>
-        <div className="hero-glow" />
+        <img src="/cloak-mark-light.svg" className="glass-logo" alt="" />
         <div className="eyebrow">
           <span className="blip" /> Trending now
         </div>
@@ -99,7 +99,7 @@ function Hero({ t }: { t: TokenRow | undefined }) {
         )}
       </a>
       <a className="cloak-card card fluted" href="/launch" onClick={nav}>
-        <img src="/cloak-mark-light.svg" className="cloak-watermark" alt="" />
+        <img src="/cloak-mark-light.svg" className="glass-logo" alt="" />
         <div className="cloak-card-top">
           <img src="/cloak-mark-light.svg" alt="" width={26} height={26} />
           <span>Cloakpad</span>
