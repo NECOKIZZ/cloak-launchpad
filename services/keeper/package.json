@@ -1,0 +1,17 @@
+{
+  "name": "@cloak-launchpad/keeper",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/keeper.ts",
+  "types": "src/keeper.ts",
+  "scripts": {
+    "start": "tsx src/server.ts"
+  },
+  "dependencies": {
+    "@cloakely/sdk": "1.0.2",
+    "@cloak-launchpad/base": "0.1.0",
+    "viem": "2.21.54"
+  },
+  "license": "MIT"
+}

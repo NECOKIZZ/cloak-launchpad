@@ -1,0 +1,33 @@
+{
+  "name": "cloak-launchpad",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "services/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/web",
+    "build": "npm run build -w apps/web",
+    "typecheck": "tsc -p packages/base --noEmit && tsc -p packages/montra --noEmit && tsc -p packages/launch --noEmit && tsc -p packages/trade --noEmit && tsc -p services/keeper --noEmit",
+    "build:launch": "node scripts/build-launch.mjs",
+    "build:trade": "node scripts/build-trade.mjs",
+    "test:launch": "NODE_USE_ENV_PROXY=1 tsx test/launcher-v2.fork.ts",
+    "test:launch:client": "NODE_USE_ENV_PROXY=1 tsx test/launch-client.fork.ts",
+    "test:launch:note": "NODE_USE_ENV_PROXY=1 tsx test/launch-note.fork.ts",
+    "test:trade": "NODE_USE_ENV_PROXY=1 tsx test/trade.fork.ts",
+    "test:trade:account": "tsx test/trade-account.check.ts",
+    "test:launch:keys": "tsx test/launch-keys.check.ts",
+    "test:lost-device": "NODE_USE_ENV_PROXY=1 tsx test/lost-device.fork.ts",
+    "test:keeper-http": "tsx test/keeper-http.check.ts",
+    "keeper": "npm start -w services/keeper"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "hardhat": "3.21.2",
+    "tsx": "4.19.2",
+    "typescript": "5.6.3"
+  },
+  "license": "MIT"
+}
