@@ -7,8 +7,7 @@ import { isAddress } from "viem";
 import { HYPE } from "@cloak-launchpad/trade";
 import { useSession } from "../lib/session";
 import { go, nav } from "../lib/route";
-import { amt, num, short, usd } from "../lib/fmt";
-import { montraStats } from "../lib/tokens";
+import { amt, short } from "../lib/fmt";
 import { useHypeUsd } from "../lib/tokenui";
 import { Icon } from "./icons";
 import { PadLogo } from "./Pad";
@@ -22,11 +21,9 @@ const NAV = [
 
 export function Logo() {
   return (
-    <a href="/" onClick={nav} className="logo" aria-label="Cloak Launchpad, home">
-      <img src="/cloak-mark-light.svg" className="mark" alt="" width={28} height={28} />
-      <span className="word">
-        Cloak<span className="sub">Launchpad</span>
-      </span>
+    <a href="/" onClick={nav} className="logo" aria-label="Cloakpad, home">
+      <img src="/cloak-mark-light.svg" className="mark" alt="" width={19} height={19} />
+      <span className="word">Cloakpad</span>
     </a>
   );
 }
@@ -136,17 +133,6 @@ function FirstVisit() {
 
 function StatusBar() {
   const hype = useHypeUsd();
-  const [stats, setStats] = useState<Awaited<ReturnType<typeof montraStats>>>(null);
-  useEffect(() => {
-    let live = true;
-    const get = () => montraStats().then((x) => live && setStats(x));
-    get();
-    const t = setInterval(get, 60_000);
-    return () => {
-      live = false;
-      clearInterval(t);
-    };
-  }, []);
   return (
     <footer className="statusbar">
       <span className="live">
@@ -156,20 +142,13 @@ function StatusBar() {
       <span className="pads">
         <PadLogo pad="montra" size={14} />
         <PadLogo pad="ascend" size={14} />
-        2 launchpads
       </span>
-      {stats && (
-        <>
-          <span className="hide-sm">{num(stats.launched24h)} launched today</span>
-          <span className="hide-sm">24h vol {usd(stats.volume24hUsd)}</span>
-        </>
-      )}
       <span className="grow" />
-      <a href={REPO} target="_blank" rel="noreferrer" className="hide-sm">
-        <Icon.github size={14} /> Source
+      <a href={REPO} target="_blank" rel="noreferrer" aria-label="Source" title="Source">
+        <Icon.github size={14} />
       </a>
-      <a href={`${REPO}/tree/main/docs`} target="_blank" rel="noreferrer" className="hide-sm">
-        <Icon.doc size={14} /> Docs
+      <a href={`${REPO}/tree/main/docs`} target="_blank" rel="noreferrer" aria-label="Docs" title="Docs">
+        <Icon.doc size={14} />
       </a>
       <span className="price">HYPE {hype ? `$${hype.toFixed(2)}` : "—"}</span>
     </footer>
@@ -200,12 +179,6 @@ export function Shell({ path, children }: { path: string; children: ReactNode })
             </a>
           ))}
         </nav>
-        <div className="rail-note">
-          <Icon.shield size={16} />
-          <span>
-            Every launch and trade here goes through Cloak's private balance. <b>Your wallet never appears on chain.</b>
-          </span>
-        </div>
         <button className="rail-collapse" onClick={() => setSlim(!slim)}>
           <Icon.collapse />
           <span>{slim ? "Expand" : "Collapse"}</span>

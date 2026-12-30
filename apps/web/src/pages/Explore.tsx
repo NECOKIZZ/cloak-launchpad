@@ -102,7 +102,7 @@ function Hero({ t }: { t: TokenRow | undefined }) {
         <img src="/cloak-mark-light.svg" className="cloak-watermark" alt="" />
         <div className="cloak-card-top">
           <img src="/cloak-mark-light.svg" alt="" width={26} height={26} />
-          <span>Cloak Launchpad</span>
+          <span>Cloakpad</span>
         </div>
         <div className="cloak-card-title">Launch where no one sees you.</div>
         <p>One private note pays the whole launch, straight from Cloak's vault. Creator fees come back to your private balance.</p>
