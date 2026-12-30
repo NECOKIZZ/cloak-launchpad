@@ -56,7 +56,7 @@ const change = (x: number | null) => <span className={x === null ? "muted" : x >
 function Hero({ t }: { t: TokenRow | undefined }) {
   return (
     <div className="hero-grid">
-      <a className="hero-card card" href={t ? `/token/${t.address}` : "/"} onClick={nav} aria-label={t ? `Open ${t.name}` : undefined}>
+      <a className="hero-card card fluted" href={t ? `/token/${t.address}` : "/"} onClick={nav} aria-label={t ? `Open ${t.name}` : undefined}>
         <div className="hero-glow" />
         <div className="eyebrow">
           <span className="blip" /> Trending now
@@ -98,7 +98,7 @@ function Hero({ t }: { t: TokenRow | undefined }) {
           <div className="skeleton tall" />
         )}
       </a>
-      <a className="cloak-card card" href="/launch" onClick={nav}>
+      <a className="cloak-card card fluted" href="/launch" onClick={nav}>
         <img src="/cloak-mark-light.svg" className="cloak-watermark" alt="" />
         <div className="cloak-card-top">
           <img src="/cloak-mark-light.svg" alt="" width={26} height={26} />

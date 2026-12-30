@@ -181,7 +181,7 @@ export function Shell({ path, children }: { path: string; children: ReactNode })
   const active = (h: string) => (h === "/" ? path === "/" || path.startsWith("/token") : path.startsWith(h));
   return (
     <div className={`app${slim ? " slim" : ""}`}>
-      <header className="topbar">
+      <header className="topbar fluted">
         <Logo />
         <Search />
         <div className="grow" />
